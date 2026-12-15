@@ -39,13 +39,14 @@ Each is a form posted with the version's token — `version_token_id(entity)` na
         actions: 'strategy_version_',              # the AbstractVersionController's route prefix
         editable: is_granted('ROLE_USER'),          # else no action, the versions still listed
         download: path('strategy_export', { id: strategy.id }),
+        items: [{ icon: 'ph:bold/rocket-launch', label: 'Deploy…', href: path('deployment_new', { strategy: strategy.id }), target: 'modal' }],
         labels: { archive_confirm: '…' },           # a label of its own
     }),
 }) }}
 ```
 
 - `route` and its `parameters`: the page of a version, its id under `id` (option `id` to name it otherwise — `pipeline`); the actions take the same parameters;
-- the menu: downloaded (`download`), then for `editable` — a draft published, asked first; the next version, minor or major; the lineage archived, asked first, or taken back;
+- the menu: the page's own first (`items`, as button-menu takes them), then downloaded (`download`), then for `editable` — a draft published, asked first; the next version, minor or major; the lineage archived, asked first, or taken back;
 - its labels translated (`version-field.trans.yml`), each overridden by `labels`.
 
 An agent reads it by its contract (`version-field.ai.yml`): the versions by their numbers, the one opened, another opened.

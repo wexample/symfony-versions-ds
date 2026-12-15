@@ -56,10 +56,11 @@ class VersionExtension extends AbstractExtension
      * `editable`, the actions of `actions` (the route prefix of an
      * AbstractVersionController, its routes taking the page's parameters):
      * a draft published — asked first —, the next version made, the lineage
-     * put away or taken back. `labels` overrides a label by its key — an
-     * archive confirm saying what else stops.
+     * put away or taken back. `items`, the page's own, open the menu — what
+     * is done with a version there, deployed. `labels` overrides a label by
+     * its key — an archive confirm saying what else stops.
      *
-     * @param array{id?: string, actions?: ?string, editable?: bool, download?: ?string, labels?: array<string, string>} $options
+     * @param array{id?: string, actions?: ?string, editable?: bool, download?: ?string, items?: list<array<string, mixed>>, labels?: array<string, string>} $options
      */
     public function versionField(
         VersionedEntityInterface $entity,
@@ -75,7 +76,11 @@ class VersionExtension extends AbstractExtension
             [$idParameter => (string) $version->getId()] + $parameters,
         );
 
-        $items = [];
+        $items = $options['items'] ?? [];
+
+        if ($items) {
+            $items[] = ['separator' => true];
+        }
 
         if ($download = $options['download'] ?? null) {
             $items[] = ['icon' => 'ph:bold/download-simple', 'label' => $label('download'), 'href' => $download];
