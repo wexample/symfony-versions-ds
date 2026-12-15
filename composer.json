@@ -1,11 +1,23 @@
 {
   "name": "wexample/symfony-versions-ds",
+  "description": "Screens of symfony-versions: what a contributor does to a version from its page — publish it, make the next one, put its lineage away —, and the versions of its lineage",
   "version": "1.0.1",
-  "type": "library",
+  "type": "symfony-bundle",
   "license": "MIT",
+  "require": {
+    "php": ">=8.5",
+    "wexample/symfony-versions": ">=1.0.1",
+    "wexample/symfony-loader": ">=36.0.0",
+    "wexample/symfony-helpers": ">=19.3.0"
+  },
   "autoload": {
     "psr-4": {
       "Wexample\\SymfonyVersionsDs\\": "src/"
+    }
+  },
+  "extra": {
+    "install": {
+      "bundle_env": "all"
     }
   }
 }
