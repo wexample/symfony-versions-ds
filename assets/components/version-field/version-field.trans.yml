@@ -1,0 +1,30 @@
+en:
+  versions: Versions
+  actions: What is done to this version
+  download: Download
+  publish: Publish
+  publish_confirm: Publish this version? It will no longer be changed; changing it will mean making the next one.
+  next_minor: New version
+  next_major: New major version
+  archive: Archive
+  archive_confirm: Archive it? It leaves the lists, and stays with what was made from it.
+  unarchive: Take back from the archive
+  state:
+    draft: Draft
+    published: Published
+    archived: Archived
+fr:
+  versions: Versions
+  actions: Ce qu'on fait de cette version
+  download: Télécharger
+  publish: Publier
+  publish_confirm: Publier cette version ? Elle ne sera plus modifiée ; la changer, ce sera en faire la suivante.
+  next_minor: Nouvelle version
+  next_major: Nouvelle version majeure
+  archive: Archiver
+  archive_confirm: L'archiver ? Elle quitte les listes, et reste avec ce qui en a été fait.
+  unarchive: Sortir des archives
+  state:
+    draft: Brouillon
+    published: Publiée
+    archived: Archivée

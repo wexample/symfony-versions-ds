@@ -29,7 +29,29 @@ final class StrategyVersionController extends AbstractVersionController
 
 Each is a form posted with the version's token — `version_token_id(entity)` names it, `checkVersionToken()` refuses a post without it —; what happened is said in a toast on the page reached.
 
+## The field
+
+`version-field` — in a page's bar, a board's toolbar — shows the version opened: its state (draft, published, archived) before it, its lineage's versions to go to, and the menu of what is done to it. `version_field()` builds its props:
+
+```twig
+{{ vue(render_pass, '@WexampleSymfonyVersionsDsBundle/components/version-field', {
+    version: version_field(strategy, 'strategy_show', {}, {
+        actions: 'strategy_version_',              # the AbstractVersionController's route prefix
+        editable: is_granted('ROLE_USER'),          # else no action, the versions still listed
+        download: path('strategy_export', { id: strategy.id }),
+        labels: { archive_confirm: '…' },           # a label of its own
+    }),
+}) }}
+```
+
+- `route` and its `parameters`: the page of a version, its id under `id` (option `id` to name it otherwise — `pipeline`); the actions take the same parameters;
+- the menu: downloaded (`download`), then for `editable` — a draft published, asked first; the next version, minor or major; the lineage archived, asked first, or taken back;
+- its labels translated (`version-field.trans.yml`), each overridden by `labels`.
+
+An agent reads it by its contract (`version-field.ai.yml`): the versions by their numbers, the one opened, another opened.
+
 ## In a template
 
+- `version_field(entity, route, parameters, options)`: the props of `version-field`, above;
 - `lineage_versions(entity)`: the versions of its lineage, the latest first — its versions page, the selector of its page;
 - `version_token_id(entity)`: what `csrf_token()` is asked for, the forms of its version menu.

@@ -1,0 +1,13 @@
+@use '@wexample/symfony-design-system/css/shapes/form/base';
+@use '@wexample/symfony-design-system/css/shapes/form/select';
+@use '@wexample/symfony-design-system/css/shapes/form/addon';
+@use '@wexample/symfony-design-system/components/marker/marker';
+
+// As wide as what it says — its state, `v1.2` —, whatever room the bar
+// gives; the state on the field's line.
+.version-field {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}

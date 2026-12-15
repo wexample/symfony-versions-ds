@@ -1,0 +1,22 @@
+# What an agent is told about the versions of a record — a scenario, a
+# pipeline, a strategy —; version-field.vue runs the actions. In english, never translated: see
+# AgentContractService.
+type: versions
+description: "The versions of what the page edits — a scenario, a pipeline, a strategy —: the one opened, by its number, and its state (draft, published, put away). Only a draft is changed; what is done to a version — publish it, make the next one — is in the menu beside it."
+actions:
+  versions:
+    description: "The versions, each by its number, the one opened marked."
+    annotations:
+      readOnlyHint: true
+  go:
+    intent: view
+    description: "Opens another version, as picked in the field: the page is replaced by that version's."
+    input_schema:
+      properties:
+        version:
+          type: string
+          description: "The version, by its number as `versions` gives it."
+      required: [version]
+    errors:
+      unknown_version: "`unknown_version`: no version of that number — `versions` gives those there are; nothing was opened."
+      version_name_shared: "`version_name_shared`: several versions bear that label (`count`) — the field cannot tell which one is meant; nothing was opened."

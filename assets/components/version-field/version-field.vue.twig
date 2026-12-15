@@ -1,0 +1,25 @@
+{%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/vue/vue.vue.twig' -%}
+
+{%- block vue_require -%}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button-menu') -}}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/marker') -}}
+{%- endblock -%}
+
+{%- block vue_body -%}
+    {#- The version's state before its number, when the page hands it. -#}
+    <div class="version-field">
+        <ds-marker v-if="version.state" :tone="version.state.tone" :label="version.state.label" :glyph="version.state.glyph || null" compact></ds-marker>
+        <div class="form--input-group">
+        <select class="form--input form--input--select" :aria-label="version.label" :title="version.label" :value="version.value" @change="onChange">
+            <option v-for="option in version.options" :key="option.value" :value="option.value">[[ option.label ]]</option>
+        </select>
+        <button-menu
+                v-if="version.items && version.items.length"
+                icon="ph:bold/dots-three-vertical"
+                :items="version.items"
+                :attr="{ 'aria-label': version.actionsLabel, 'data-tooltip': version.actionsLabel }"
+                menu-align="right"
+        ></button-menu>
+        </div>
+    </div>
+{%- endblock -%}
