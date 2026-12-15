@@ -33,7 +33,7 @@ Each is a form posted with the version's token — `version_token_id(entity)` na
 
 `version-field` — in a page's bar, a board's toolbar — shows the version opened: its state (draft, published, archived) before it, its lineage's versions to go to, and the menu of what is done to it. `version_field()` builds its props:
 
-```twig
+{% raw %}```twig
 {{ vue(render_pass, '@WexampleSymfonyVersionsDsBundle/components/version-field', {
     version: version_field(strategy, 'strategy_show', {}, {
         actions: 'strategy_version_',              # the AbstractVersionController's route prefix
@@ -43,7 +43,7 @@ Each is a form posted with the version's token — `version_token_id(entity)` na
         labels: { archive_confirm: '…' },           # a label of its own
     }),
 }) }}
-```
+```{% endraw %}
 
 - `route` and its `parameters`: the page of a version, its id under `id` (option `id` to name it otherwise — `pipeline`); the actions take the same parameters;
 - the menu: the page's own first (`items`, as button-menu takes them), then downloaded (`download`), then for `editable` — a draft published, asked first; the next version, minor or major; the lineage archived, asked first, or taken back;
