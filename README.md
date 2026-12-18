@@ -1,6 +1,6 @@
 # symfony-versions-ds
 
-Version: 2.0.1
+Version: 2.0.2
 
 Screens of symfony-versions: the field picking a version and its menu — publish it, make the next one, put its lineage away —, and the actions behind it
 
