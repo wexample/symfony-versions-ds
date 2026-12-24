@@ -1,14 +1,14 @@
 {
   "name": "wexample/symfony-versions-ds",
   "description": "Screens of symfony-versions: the field picking a version and its menu — publish it, make the next one, put its lineage away —, and the actions behind it",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "type": "symfony-bundle",
   "license": "MIT",
   "require": {
     "php": ">=8.5",
     "wexample/symfony-versions": ">=2.0.0",
     "wexample/symfony-loader": ">=39.0.0",
-    "wexample/symfony-helpers": ">=20.0.0",
+    "wexample/symfony-helpers": ">=20.1.0",
     "wexample/symfony-design-system": ">=63.0.0"
   },
   "autoload": {
